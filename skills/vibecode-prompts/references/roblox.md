@@ -130,6 +130,9 @@ character freely.
   player. It rejects quietly or with a reason; it never errors on bad input.
 - Never call `RemoteFunction:InvokeClient` (a client can make the server wait forever).
 - Server-only code and assets go in ServerScriptService and ServerStorage, never ReplicatedStorage.
+- **Hidden information stays on the server:** a mystery's answer, unfound clues, other players' hidden roles or
+  cards, loot tables before the roll. Clients can read everything in ReplicatedStorage and Workspace, every
+  attribute and every remote message they receive, so send each piece only when that player has earned it.
 - Hit detection: the client may show effects at once, but the server makes or validates the hitbox (spatial
   queries, distance, line of sight, cooldown) before it applies damage.
 - Filter every piece of user text shown to others (signs, pet names, house names) with

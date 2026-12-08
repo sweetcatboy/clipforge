@@ -10,6 +10,7 @@ fix), **traps** (what AI-written versions of this genre get wrong, so the prompt
 - [Game-feel numbers](#game-feel-numbers)
 - Roblox: [Simulator](#simulator) · [Tycoon](#tycoon) · [Obby](#obby) · [Tower defense](#tower-defense) ·
   [Battlegrounds / fighting](#battlegrounds--fighting) · [Horror / co-op escape](#horror--co-op-escape) ·
+  [Story mystery / murder mystery](#story-mystery--murder-mystery) ·
   [Round-based minigames](#round-based-minigames) · [Farming / growing](#farming--growing) ·
   [Roleplay / hangout](#roleplay--hangout)
 - Minecraft plugins: [Arena minigame](#arena-minigame-plugin) · [Economy and shops](#economy-and-shops-plugin) ·
@@ -114,6 +115,26 @@ Good defaults to start from. They go in the config file, and the user tunes them
   doors (set agent parameters, path modifiers); horror content that breaks the maturity rating (set the experience's
   content maturity label honestly).
 - **Tunables:** monster speed, sight range, hearing radius, stamina drain and regen.
+
+### Story mystery / murder mystery
+
+For narrative mysteries and visual-novel style games (cute-to-creepy, detective, "who did it" among NPCs). For
+social-deduction games where a player is the murderer, use round-based minigames plus hidden roles instead.
+- **Loop:** talk to characters and make choices / search for clues, survive a threat phase / accuse and see an
+  ending; replay for a different culprit and other endings.
+- **Phases:** 1) a dialogue system (server-driven nodes, typewriter, portraits) with relationship points for 2
+  characters · 2) the whole cast, the map, search spots and a shared clue board · 3) a random culprit per run with a
+  matching clue set, secrets unlocked by relationship, presenting evidence, the vote and endings · 4) the threat
+  phase (a stalker AI, hiding) if it is horror · 5) the full run with timed phases · 6) mood escalation (a dread
+  value) · 7) saved endings and replay rewards · 8) security and launch.
+- **Systems:** the solution, unfound clues, locked dialogue and the ending live only on the server and reach a
+  client when that player earns them; story text is data (dialogue modules), never code; dialogue tokens so a
+  client can only answer the node it was sent; relationship points given once per choice per run.
+- **Traps:** the culprit or clue text in ReplicatedStorage, attributes or part names (exploiters read them and the
+  mystery is dead); the whole dialogue tree sent to the client; a fixed culprit, so the game is solved once and
+  shared online; red herrings that nothing explains; relationship farming by repeating a conversation; romance
+  lines in a game for young players (it raises the rating); AI chatbot NPCs (they force an 18+ rating).
+- **Tunables:** phase lengths, points per choice, the secret threshold, clues per run, text speed, dread gains.
 
 ### Round-based minigames
 
