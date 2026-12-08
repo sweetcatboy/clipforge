@@ -35,6 +35,8 @@ stay inside Studio.
   **start and stop play tests, read the console output** and take screenshots. It can also generate meshes and
   materials and insert assets. (The old `studio-rust-mcp-server` on GitHub is no longer developed.)
 - Pair them with the luau-lsp editor extension for type checking.
+- Exact clicks change between Studio releases. When you can browse, copy the current steps from the coding-harness
+  page into the README. When you cannot, link the page and say in one line what each part does.
 - What prompts can say: "Edit `src/Server/Services/CurrencyService.luau`, then start a play test, read the console
   output and fix any errors before you finish." For instances that are not scripts: "create a Part named SellPad in
   Workspace with the MCP tools, tagged SellPad."
@@ -176,8 +178,7 @@ Pick the rows that matter for the game; the first six apply to almost every game
 | `Ray.new` + `FindPartOnRay` | `workspace:Raycast(origin, direction, params)` | Deprecated |
 | `.Touched` for combat hitboxes | `workspace:GetPartBoundsInBox` / `GetPartsInPart` / `Shapecast` with `OverlapParams` | Touched is unreliable for fast hits |
 | `model:SetPrimaryPartCFrame()`, `MoveTo` for teleports | `model:PivotTo(cframe)`, `model:GetPivot()` | Deprecated |
-| `RunService.Stepped`, `RenderStepped` | `RunService.PreSimulation`, `PreRender` (or `BindToRenderStep` for camera order) | The newer names |
-| `math.random` for gameplay | `Random.new()` | Separate seeded streams |
+| `RunService.Stepped` | `RunService.PreSimulation` (and `PreRender` for per-frame visuals, `BindToRenderStep` for camera order) | The newer events |
 | `TeleportService:Teleport` | `TeleportService:TeleportAsync` with `TeleportOptions`, in a `pcall` | Modern and handles groups |
 | Legacy chat (`Chat` service, ChatService modules) | `TextChatService` | Legacy chat is gone |
 | `ContextActionService` / `UserInputService` key checks for game actions | The **Input Action System** (released June 2026): `InputContext` > `InputAction` > `InputBinding` instances, with keyboard, gamepad and touch bindings on one action | One action for every device; required for Server Authority. CAS and UIS still work and are not deprecated |
@@ -247,8 +248,20 @@ Pick the rows that matter for the game; the first six apply to almost every game
 ## Using ClipForge assets
 
 ClipForge (this plugin) makes animations, VFX, abilities, cutscenes and weapon models in the user's open Studio
-place. Plan them in the phases instead of asking the AI to write keyframes or particle setups in code. Put this
-line in the rules file:
+place. Plan them in the phases instead of asking the AI to write keyframes or particle setups in code.
+
+**Setup for the README** (Windows only; once):
+1. In Claude Code: `/plugin marketplace add sweetcatboy/clipforge`, then `/plugin install clipforge@clipforge`,
+   then `/clipforge:setup` (it installs the Python environment, the bot server and the Studio plugin).
+2. Restart Studio, open Plugins > ClipForge, allow it to reach 127.0.0.1, and turn on **Bot Link** in its Bots tab.
+3. Make an asset: `/clipforge:make dash punch`. It appears in the open place under `ReplicatedStorage.ClipForge`.
+4. Before a live game: publish each animation with the plugin's Anim > Publish, and put the id in Config.
+
+**Not on Windows?** Use Studio's own tools instead: the Studio MCP server and Assistant can generate animations
+and models, or use the Animation Editor plus the Creator Store. The architecture stays the same: assets are made
+outside the code, and their ids and names go in Config.
+
+Put this line in the rules file:
 
 > Animations, combat VFX, cutscenes and weapon models are made with ClipForge (`/clipforge:make ...`). Do not
 > hand-write KeyframeSequences or particle effects. Ask me to make the asset, then use ClipForge's runtime modules.

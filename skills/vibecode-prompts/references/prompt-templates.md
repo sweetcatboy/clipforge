@@ -324,13 +324,15 @@ the fix: <<platform release checklist from the reference>>.
 <<one-line pitch>>. Built for <<platform/version>> with <<AI tool>>.
 
 ## Setup (once)
-1. <<install steps for this platform and tool, numbered, with links>>
+1. <<install steps for this platform and tool, numbered, with links. Include every tool the pack relies on
+   (ClipForge, Rojo, a test server, a library), or a link to its setup page.>>
 2. Put `AGENTS.md` in the project root. <<tool-specific step: "For Claude Code, also create CLAUDE.md containing
    only: @AGENTS.md">>
 3. <<git init and the first commit, or "Studio: File > Publish to Roblox, so version history is on">>
 
 ## Build it
-1. Open <<tool>> in the project folder and paste `prompts/00-kickoff.md`.
+1. Open <<tool>> in the project folder and paste `prompts/01-kickoff.md` (it sets up the project and builds
+   Phase 1).
 2. When it finishes, do the "How I will test it" steps. Move on only when every "Done when" item passes.
 3. Save a checkpoint: <<"git commit -am 'Phase 1 works'" / "publish to save a version">>. If a later phase breaks
    things, you can go back to it.

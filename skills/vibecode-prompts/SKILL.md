@@ -84,6 +84,10 @@ A prompt is only as good as the design behind it. Turn the idea into a brief:
 - **Later:** the features after the MVP, in order.
 - **Not doing:** what is out of scope on purpose. This stops the AI from gold-plating.
 - **Tunables:** every number that sets the feel, collected in one config file.
+- **Abuse cases** (any multiplayer or economy design): how players could farm or break the design, and the rule
+  that blocks each one. Examples: alts or friends trading kills for rewards; targeting yourself; AFK farming;
+  splitting or stacking to dodge limits; trading dupes. Code-level security does not catch these. They are
+  design rules, and they must be in the brief and in the phase that builds the feature.
 
 `references/genre-blueprints.md` has the core loop, the MVP, the systems and the traps for common genres on each
 platform. Start from the closest blueprint and adapt it to the idea.
@@ -97,7 +101,10 @@ and a twist is what makes players pick their game.
 ## Step 3: Load the platform reference
 
 Read only the files for the target. They hold the current versions, layout, rules, the table of banned APIs
-next to their replacements, security, testing and doc links that the pack needs.
+next to their replacements, security, testing and doc links that the pack needs. Read only what the mode needs:
+in `genre-blueprints.md`, only the closest genre's section (the contents list is at the top). For the smaller
+modes (improve a prompt, one feature, rules only), read the platform file's versions, architecture, modern-API
+and security sections, and only the matching template.
 
 | Target | Read |
 |---|---|
@@ -140,14 +147,18 @@ Use the templates in `references/prompt-templates.md`. They put these principles
 10. **Keep the state current.** Every phase prompt ends by asking the AI to update the rules file's
     **Current state** section. The next session then starts with up-to-date context.
 
-**Lengths that work:** the rules file 80-200 lines; the kickoff prompt 300-900 words; phase prompts 120-400
-words; toolkit prompts under 150 words. Longer is not better: an AI follows a tight prompt more closely.
+**Lengths that work:** the rules file 80-200 lines; the kickoff prompt 300-900 words; phase prompts 150-450
+words; toolkit prompts under 150 words; a rewritten one-shot prompt that carries several stages, up to about
+1,200 words. Longer is not better: an AI follows a tight prompt more closely. Numbers and checks are not padding.
+Cut repeated rules and prose first: each rule is written once, in the rules file, and the prompts point to it.
 
 **Roblox and ClipForge.** This skill ships with ClipForge. When a Roblox game needs character animations, combat
 VFX, cutscenes or weapon models (battlegrounds, RPGs, boss fights), add one line to the relevant phase: make the
 assets with ClipForge (`/clipforge:make fire punch`, `/clipforge:cutscene boss intro`), then have the AI play them
 through ClipForge's runtime modules (`ReplicatedStorage.ClipForge.Abilities` / `FX` / `Cutscene`; the calls are in
 `references/roblox.md`). Asking an AI to hand-write keyframes or particle effects in code gives poor results.
+Put the ClipForge setup steps in the README (in `references/roblox.md`). ClipForge needs Windows; for other
+systems, give the fallback from the same section.
 
 ## Step 5: Check the quality before delivering
 
@@ -161,6 +172,9 @@ Go through each point and fix what fails:
 - [ ] Feel is set by numbers that live in one config file.
 - [ ] Phase 1 is small: a vertical slice, not a pile of features.
 - [ ] Every API and library named is real and current. Where unsure, describe the behaviour instead.
+- [ ] Every tool the pack relies on (ClipForge, Rojo, a library, a test server) has install steps or a link in
+      the README.
+- [ ] Multiplayer and economy designs list their abuse cases and the rule that blocks each.
 - [ ] Nothing copies an existing game's name, characters, assets or exact content.
 - [ ] Each prompt sits in its own code block and can be copied whole. Placeholders the user must fill in look
       like `<<LIKE THIS>>`, and there are as few of them as possible.
@@ -176,8 +190,8 @@ vibe-pack/<slug>/
 ├── BRIEF.md             # game brief
 ├── AGENTS.md            # rules file (with copy/rename steps for each tool in the README)
 ├── prompts/
-│   ├── 00-kickoff.md
-│   ├── 01-<phase>.md ... 0N-<phase>.md
+│   ├── 01-kickoff.md    # setup + Phase 1
+│   ├── 02-<phase>.md ... 0N-<phase>.md
 │   └── toolkit.md       # fix-it and maintenance prompts
 └── REFERENCES.md        # docs, libraries and tools, with when to use each
 ```
