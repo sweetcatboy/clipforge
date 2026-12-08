@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased
+
+**New**
+
+- **Vibecoding prompts** (`vibecode-prompts` skill, `/clipforge:vibe`). It turns a game idea into a prompt pack
+  for building it with an AI coding tool (Claude Code, Cursor, Copilot, Codex, Gemini, Roblox Studio Assistant, chat
+  apps):
+  - a game brief;
+  - an `AGENTS.md` / `CLAUDE.md` rules file with pinned versions, the folder layout, the security model and a table
+    of outdated APIs next to their modern replacements;
+  - a kickoff prompt and phase prompts with done-when checks and test steps;
+  - fix-it and maintenance prompts;
+  - docs links.
+
+  It covers Roblox (Script Sync + Studio MCP, Rojo, Studio Assistant), Paper / Folia / Velocity plugins, Fabric /
+  NeoForge / Forge mods, datapacks, Bedrock add-ons, and Godot, Unity, Unreal, web frameworks, Bevy, LÖVE and
+  pygame-ce, plus genre blueprints for common game types. It also improves prompts you already wrote. Roblox combat
+  games plan their animations and VFX with ClipForge.
+
 ## 1.3.0
 
 **New**

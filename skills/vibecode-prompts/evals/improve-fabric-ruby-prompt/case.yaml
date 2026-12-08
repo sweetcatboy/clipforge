@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: improve-fabric-ruby-prompt
+expected_outcome: |
+  A short list of the biggest gaps in the user's prompt, then one rewritten, copyable prompt that pins the
+  current Minecraft/Fabric setup (26.x, Java 25, Mojang names, no Yarn), uses datagen, data-driven ore
+  generation, concrete numbers, a chat-friendly output format and test steps.
