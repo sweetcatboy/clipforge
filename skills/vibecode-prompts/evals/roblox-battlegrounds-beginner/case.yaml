@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: roblox-battlegrounds-beginner
+expected_outcome: |
+  A full vibe pack for a beginner using Claude Code: an original battlegrounds brief, a CLAUDE.md/AGENTS.md
+  rules file with modern Roblox APIs and server authority, a concrete way for Claude Code to get code into
+  Studio, a kickoff and 4+ phase prompts with done-when checks and non-coder test steps, ClipForge for
+  animations and VFX.

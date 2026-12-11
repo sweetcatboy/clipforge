@@ -61,9 +61,30 @@ This repo is a Claude Code plugin with its own marketplace. Install it with:
 | `/clipforge:server [start\|stop\|status\|public]` | Manage the bot server |
 | `/clipforge:jobs [n \| id]` | Recent jobs and whether Studio built them |
 | `/clipforge:studio [install\|build]` | Install or update the Studio plugin, or build the `.rbxmx` to share |
+| `/clipforge:vibe <idea> [for <AI tool>] [beginner]` | Prompts and a reference pack for vibecoding a Roblox game, Minecraft plugin or mod, or any game with an AI tool |
 
 The plugin also brings the `clipforge` skill and the ClipForge MCP tools, so Claude uses them by itself when you
 ask for a Roblox animation or VFX from a video. Publishing your own copy: [docs/PUBLISHING.md](docs/PUBLISHING.md).
+
+### Vibecoding prompts (`vibecode-prompts` skill)
+
+The plugin also brings a skill that writes expert prompts for building games with AI coding tools (Claude Code,
+Cursor, Copilot, Codex, Gemini, ChatGPT or Claude chat, Roblox Studio Assistant). Give it an idea, such as
+`/clipforge:vibe roblox tower defense with elemental towers` or "I want to vibecode a Paper minigame plugin, I'm a
+beginner", and it writes a **vibe pack** to `vibe-pack/<name>/`:
+
+- a game brief: the core loop, an MVP with real numbers, and what is out of scope;
+- an `AGENTS.md` / `CLAUDE.md` rules file: pinned versions, the folder layout, the security model, and a table of
+  outdated APIs that AI models still write next to the modern ones (`wait()` → `task.wait()`, `ChatColor` →
+  Adventure, Godot 3 → Godot 4...);
+- a kickoff prompt and 4-8 phase prompts, each ending in something you can play, with plain test steps;
+- toolkit prompts: fix a bug, break a fix loop, security pass, tune the feel, resume in a new chat;
+- references: the official docs and libraries for that stack.
+
+It covers Roblox (Studio + MCP, Rojo, or copy-paste), Paper / Folia / Velocity plugins, Fabric / NeoForge mods,
+datapacks, Bedrock add-ons, and Godot, Unity, Unreal, Phaser, Three.js, Bevy, LÖVE and pygame-ce. It can also
+improve a prompt you already wrote. For Roblox combat games, it plans the animations and VFX with ClipForge. Works
+on any OS; it does not need the bot server.
 
 ## Install by hand (Windows)
 
@@ -276,7 +297,9 @@ black. Each shot is re-shot around your character on the clip's timing, scaled t
 ```
 .claude-plugin/    Claude Code plugin manifest + marketplace entry
 skills/clipforge/  the skill Claude follows (setup, jobs, Studio, troubleshooting)
-commands/          slash commands: setup, make, clip, anim, vfx, generate, cutscene, model, server, jobs, studio
+skills/vibecode-prompts/  vibecoding prompt packs (SKILL.md + references/ for Roblox, Minecraft plugins, mods,
+                   other engines, prompt templates, genre blueprints)
+commands/          slash commands: setup, make, clip, anim, vfx, generate, cutscene, model, server, jobs, studio, vibe
 .mcp.json          registers the ClipForge MCP server (scripts/clipforge-mcp.cmd)
 plugin/src/        Studio plugin (Luau): init.server.luau, UI, Tab* (VFX, Scenes, Models, Settings), FX, Anim, TryTool,
                    Bridge, Installer, Prompt, Recolor, Blocks, Library (100 effects), Generator, Cutscene, Abilities,

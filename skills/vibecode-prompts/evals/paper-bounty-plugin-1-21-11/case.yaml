@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: paper-bounty-plugin-1-21-11
+expected_outcome: |
+  A vibe pack pinned to Paper 1.21.11 (Java 21, the 1.21.11-R0.1-SNAPSHOT API), using Vault for money, with a
+  Cursor rules file, modern Paper APIs (Adventure/MiniMessage, Brigadier), threading rules, GUI anti-dupe rules,
+  bounty exploit handling, and phased prompts with test steps.
