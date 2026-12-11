@@ -98,8 +98,10 @@ genre-level mechanics (eggs and pets, beds and generators, planting and harvesti
 name, characters, assets, UI layout and exact numbers. Tell the user why in one line: platforms take down copies,
 and a twist is what makes players pick their game. The same goes for characters: folklore, myths and old urban
 legends belong to everyone (with an original design, not a film's), but creepypasta and franchise characters
-(Slender Man, Siren Head, SCP entities, animatronics) are owned, and beings sacred to living cultures (skinwalkers,
-the wendigo) are best left out. Put a "what we never use" list in the brief.
+(Pennywise, Slender Man, Siren Head, SCP entities, animatronics) are owned: offer an original stand-in from a
+public legend with the same scare. Beings from living beliefs (skinwalkers, the wendigo) are often asked to be left
+out: say so once, then follow the user's choice; if they stay, write respect rules into the brief (fictional
+places, no real ceremonies, languages or sacred symbols, never a joke). Put a "what we never use" list in the brief.
 
 ## Step 3: Load the platform reference
 
