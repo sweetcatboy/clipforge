@@ -11,6 +11,7 @@ fix), **traps** (what AI-written versions of this genre get wrong, so the prompt
 - Roblox: [Simulator](#simulator) · [Tycoon](#tycoon) · [Obby](#obby) · [Tower defense](#tower-defense) ·
   [Battlegrounds / fighting](#battlegrounds--fighting) · [Horror / co-op escape](#horror--co-op-escape) ·
   [Story mystery / murder mystery](#story-mystery--murder-mystery) · [Journey / how far can you go](#journey--how-far-can-you-go) ·
+  [RNG / roll and collect](#rng--roll-and-collect) ·
   [Round-based minigames](#round-based-minigames) · [Farming / growing](#farming--growing) ·
   [Roleplay / hangout](#roleplay--hangout)
 - Minecraft plugins: [Arena minigame](#arena-minigame-plugin) · [Economy and shops](#economy-and-shops-plugin) ·
@@ -154,6 +155,25 @@ stranger things farther out.
   distance they did not travel; a troll turning the vehicle around; a long empty stretch before the first reward.
 - **Tunables:** movement and vehicle speeds, stamina or fuel, stop spacing, zone distances and spawn rates, hazard
   numbers, reward rates, upgrade prices.
+
+### RNG / roll and collect
+
+For games built around rolling for rarities ("1 in 1,000,000") and showing them off, on their own or paired with
+another loop (survive what you rolled, fight with it, grow it).
+- **Loop:** roll every few seconds / watch the reveal, collect, equip the rarest as an aura or title / use the
+  rolls in the second loop (a story, a fight) / chase higher luck and the next rarity.
+- **Phases:** 1) the roll (server-side), the reel and a collection book · 2-3) the second loop with the first
+  content · 4) parties if it is co-op · 5) saving, currency, auras and a shop · 6-7) more content · 8) server and
+  global announcements, leaderboards, quests, events, fair purchases · 9) security, performance, analytics, launch.
+- **Systems:** the server rolls with its own `Random` on its own cooldown (auto-roll too); rarest first with chance
+  `luck / N`, then a weighted common, so "1 in N" is honest and the book can show exact percentages; secret entries
+  kept server-side until rolled; the client only animates the result it was sent.
+- **Traps:** client-side rolls; a cooldown only on the client; odds that don't match what is shown; paid rolls or
+  paid luck without the paid-random-items rules (exact odds, `PolicyService`, a free way to earn them); a second
+  loop so long that rare rolls are never seen (keep rolls fast and separate from the long loop); announcing every
+  roll across servers (MessagingService limits).
+- **Tunables:** roll cooldown, rarity chances, luck sources and caps, auto-roll unlock, duplicate values, event
+  multipliers.
 
 ### Round-based minigames
 

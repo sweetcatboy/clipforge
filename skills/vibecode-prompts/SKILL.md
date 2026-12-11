@@ -96,7 +96,10 @@ platform. Start from the closest blueprint and adapt it to the idea.
 build an original game in that genre: its own name, theme and art direction, plus one twist of its own. Use
 genre-level mechanics (eggs and pets, beds and generators, planting and harvesting) and leave out that game's
 name, characters, assets, UI layout and exact numbers. Tell the user why in one line: platforms take down copies,
-and a twist is what makes players pick their game.
+and a twist is what makes players pick their game. The same goes for characters: folklore, myths and old urban
+legends belong to everyone (with an original design, not a film's), but creepypasta and franchise characters
+(Slender Man, Siren Head, SCP entities, animatronics) are owned, and beings sacred to living cultures (skinwalkers,
+the wendigo) are best left out. Put a "what we never use" list in the brief.
 
 ## Step 3: Load the platform reference
 
