@@ -188,6 +188,7 @@ Pick the rows that matter for the game; the first six apply to almost every game
 | Editing `Motor6D.C0`/`C1` for procedural aim or tilt | New R15 rigs use `AnimationConstraint` joints: find them with `FindFirstChildWhichIsA("AnimationConstraint")` and set `.Transform` | The avatar joint upgrade is the default for new games |
 | Old yielding methods without `Async` (`LoadCharacter`, `ApplyDescription`, `GetProductInfo`, `IsInGroup`, `GetRankInGroup`) | Their `...Async` versions (`LoadCharacterAsync`, `GetProductInfoAsync`, `IsInGroupAsync`; group ranks through `GroupService`), wrapped in `pcall` | The old names are deprecated |
 | `GenerationService:GenerateMeshAsync` | `GenerationService:GenerateModelAsync` | Being deprecated |
+| Real positions tens of thousands of studs from the origin | A logical distance plus recentring (move the content back, keep terrain fixed) | Physics and rendering jitter far from the origin |
 | `while true do task.wait() end` polling | Events: `GetPropertyChangedSignal`, `AttributeChanged`, `Changed`, or one `Heartbeat` loop that serves many objects | Polling wastes CPU |
 | `script.Parent.Parent.Parent...` chains | `ReplicatedStorage:WaitForChild("Shared")` and module requires | Breaks when anything moves |
 | LocalScripts in Workspace | LocalScripts in StarterPlayerScripts, StarterCharacterScripts, StarterGui or a tool; or a Script with `RunContext = Client` | They do not run in Workspace |

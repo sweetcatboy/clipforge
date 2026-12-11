@@ -10,7 +10,7 @@ fix), **traps** (what AI-written versions of this genre get wrong, so the prompt
 - [Game-feel numbers](#game-feel-numbers)
 - Roblox: [Simulator](#simulator) · [Tycoon](#tycoon) · [Obby](#obby) · [Tower defense](#tower-defense) ·
   [Battlegrounds / fighting](#battlegrounds--fighting) · [Horror / co-op escape](#horror--co-op-escape) ·
-  [Story mystery / murder mystery](#story-mystery--murder-mystery) ·
+  [Story mystery / murder mystery](#story-mystery--murder-mystery) · [Journey / how far can you go](#journey--how-far-can-you-go) ·
   [Round-based minigames](#round-based-minigames) · [Farming / growing](#farming--growing) ·
   [Roleplay / hangout](#roleplay--hangout)
 - Minecraft plugins: [Arena minigame](#arena-minigame-plugin) · [Economy and shops](#economy-and-shops-plugin) ·
@@ -135,6 +135,25 @@ social-deduction games where a player is the murderer, use round-based minigames
   shared online; red herrings that nothing explains; relationship farming by repeating a conversation; romance
   lines in a game for young players (it raises the rating); AI chatbot NPCs (they force an 18+ rating).
 - **Tunables:** phase lengths, points per choice, the secret threshold, clues per run, text speed, dread gains.
+
+### Journey / how far can you go
+
+For distance games: travel as far as possible across an ocean, desert or road, with stops, a vehicle to upgrade and
+stranger things farther out.
+- **Loop:** move out, rest and gather / upgrade the vehicle at stops / survive hazards and beat your best
+  distance; permanent upgrades between runs; a legendary goal at a huge distance.
+- **Phases:** 1) the core movement with stamina or fuel and a distance counter · 2) gathering and the first vehicle ·
+  3) the endless world: chunks, zones, recentring · 4) co-op on the vehicle and the first threat · 5) hazards and
+  more vehicles · 6) runs, rewards, saved upgrades, leaderboards · 7) far zones and the goal · 8) hub, daily
+  rewards, invites, fair purchases · 9) security, phone performance, the first minute, analytics.
+- **Systems:** distance is logical (`offset + position`) and the world recentres around the crew, because physics
+  jitters far from the origin; chunks made from a per-run seed; one server is one crew, so recentring is shared;
+  zones as data (spawn tables, lighting, time of day by distance); the vehicle is server-owned.
+- **Traps:** real positions 100,000 studs out; moving or refilling terrain as the crew travels; seated players moved
+  twice on recentring; speed or teleport exploits faking distance on the leaderboard; joiners mid-run credited with
+  distance they did not travel; a troll turning the vehicle around; a long empty stretch before the first reward.
+- **Tunables:** movement and vehicle speeds, stamina or fuel, stop spacing, zone distances and spawn rates, hazard
+  numbers, reward rates, upgrade prices.
 
 ### Round-based minigames
 
